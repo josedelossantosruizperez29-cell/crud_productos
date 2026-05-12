@@ -3,6 +3,7 @@
 use App\Controllers\AuthController;
 use App\Controllers\HomeController;
 use App\Controllers\ProductController;
+use App\Controllers\UserController;
 use Core\AuthMiddleware;
 use Core\Router;
 
@@ -20,7 +21,9 @@ return static function (Router $router): void {
 
     // Protegido por AuthMiddleware
     $auth = [AuthMiddleware::class];
-
+    $router->get('/user',[UserController::class,'index'], $auth);
+    $router->get('/user/create',[UserController::class,'create'], $auth);
+    $router->post('/user/store',[UserController::class,'store'], $auth);
     $router->get('/products', [ProductController::class, 'index'], $auth);
     $router->get('/products/create', [ProductController::class, 'create'], $auth);
     $router->post('/products', [ProductController::class, 'store'], $auth);

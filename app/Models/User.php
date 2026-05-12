@@ -25,4 +25,20 @@ class User extends Model
         $user = $stmt->fetch();
         return $user ?: null;
     }
+    public static function all(): array
+    {
+        $stmt=self::db()->query('SELECT id,username,name From users');
+        return $stmt->fetchAll();
+    }
+    public static function create(array $data):bool
+    {
+        $stmt =self::db()->prepare(
+            'INSERT INTO users (username, password, name) VALUES (:username, :password, :name)'
+        );
+        return $stmt->execute([
+            'username'=>$data['username'],
+            'password'=>password_hash($data['password'],PASSWORD_DEFAULT),
+            'name'=>$data['name'],
+        ]);
+    }
 }

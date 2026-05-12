@@ -19,6 +19,7 @@ $userName = Session::get('user_name');
         <div class="container topbar-inner">
             <a href="/" class="brand">Proyecto Práctica</a>
             <nav class="nav">
+                <a href="/user">Usuario</a>
                 <?php if ($isAuthenticated): ?>
                     <a href="/products">Productos</a>
                     <span class="user">👤 <?= View::e($userName) ?></span>
